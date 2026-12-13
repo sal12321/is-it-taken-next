@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import "./register.css";
 
-const API = "http://localhost:8080/api/names";
+const API = process.env.NEXT_PUBLIC_API_URL;
 
 function RegisterForm() {
   const searchParams = useSearchParams();
