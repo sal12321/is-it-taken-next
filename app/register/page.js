@@ -23,7 +23,7 @@ function RegisterForm() {
     if (!trimmed) return;
 
     setStatus("loading");
-    setMsg("Claiming username..."); 
+    setMsg("Checking username availability..."); 
 
     try {
       const res = await fetch(`${API}/check?name=${encodeURIComponent(trimmed)}`, {
@@ -34,15 +34,15 @@ function RegisterForm() {
 
       if (res.ok) {
         setStatus("success");
-        setMsg(`"${trimmed}" is officially `);
+        setMsg(`"${trimmed}" is available and now registered for you.`);
         setName("");
       } else {
         setStatus("error");
         setMsg(data.error || `"${trimmed}" is already taken.`);
       }
-    } catch {
+    } catch(err) {
       setStatus("error");
-      setMsg("Could not reach the server. Check if Spring Boot is running.");
+      setMsg("Could not reach the server");
     }
   }
 
