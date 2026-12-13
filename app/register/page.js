@@ -26,7 +26,7 @@ function RegisterForm() {
     setMsg("Checking username availability..."); 
 
     try {
-      const res = await fetch(`${API}/check?name=${encodeURIComponent(trimmed)}`, {
+      const res = await fetch(`${API}/api/names/check?name=${encodeURIComponent(trimmed)}`, {
       method: "POST",
     })
 
