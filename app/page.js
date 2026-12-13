@@ -1,97 +1,40 @@
-"use client";
-import { useState } from "react";
+import Link from "next/link";
 
-const API = "http://localhost:8080/api/names";
-
-export default function Home() {
-  const [name, setName] = useState("");
-  const [msg, setMsg] = useState("");
-  const [available, setAvailable] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  async function handleCheck(e) {
-    e.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed) return;
-
-    setLoading(true);
-    setMsg("Checking...");
-
-    try {
-      const res = await fetch(`${API}/check?name=${encodeURIComponent(trimmed)}`);
-      if (!res.ok) throw new Error("Server error");
-
-      const data = await res.json();
-      // Handles both boolean (`true`) and object (`{ available: true }`) responses
-      const isFree = typeof data === "boolean" ? data : data.available;
-
-      setAvailable(isFree);
-      setMsg(
-        isFree
-          ? `✓ "${trimmed}" is available!`
-          : `✗ "${trimmed}" is already taken.`
-      );
-    } catch (err) {
-      setAvailable(null);
-      setMsg("Error connecting to server.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleRegister() {
-    const trimmed = name.trim();
-    if (!trimmed || !available) return;
-
-    setLoading(true);
-    try {
-      const res = await fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: trimmed }),
-      });
-
-      if (res.ok) {
-        setMsg(`🎉 "${trimmed}" has been registered!`);
-        setName("");
-        setAvailable(null);
-      } else {
-        setMsg(`Could not register "${trimmed}".`);
-      }
-    } catch (err) {
-      setMsg("Error registering username.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
+export default function HomePage() {
   return (
-    <div className="container">
-      <form className="formBox" onSubmit={handleCheck}>
-        <input
-          type="text"
-          value={name}
-          placeholder="Enter a username..."
-          onChange={(e) => {
-            setName(e.target.value);
-            setAvailable(null); // Reset availability when input changes
-            setMsg("");
-          }}
-          required
-        />
-
-        <button type="submit" disabled={loading || !name.trim()}>
-          {loading ? "Checking..." : "Check"}
-        </button>
-
-        {available && (
-          <button type="button" onClick={handleRegister} disabled={loading}>
-            Register
-          </button>
-        )}
-      </form>
-
-      <div className="message">{msg}</div>
-    </div>
+    <main
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "1rem",
+        background: "#f8fafc",
+        color: "#0f172a",
+        fontFamily: "system-ui, sans-serif",
+        textAlign: "center",
+        padding: "1.5rem",
+      }}
+    >
+      <h1 style={{ fontSize: "2rem", margin: 0, textDecoration : "underline" }}>  is-it-taken? </h1>
+      <p style={{ color: "#475569", margin: 0 }}>
+        Fast username availability checker powered by Redis Bloom Filter.
+      </p>
+      <Link
+        href="/register"
+        style={{
+          marginTop: "0.5rem",
+          padding: "0.65rem 1.25rem",
+          background: "#0f172a",
+          color: "#ffffff",
+          borderRadius: "8px",
+          textDecoration: "none",
+          fontWeight: 500,
+        }}
+      >
+        Check &amp; Register →
+      </Link>
+    </main>
   );
 }

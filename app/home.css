@@ -1,0 +1,97 @@
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #0b0f17;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.home-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2.25rem;
+  border-radius: 14px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  margin-bottom: 1rem;
+}
+
+.home-card h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #9ca3af;
+  margin: 0 0 1.75rem;
+}
+
+.quick-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.quick-form input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #0b0f17;
+  color: #f9fafb;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.quick-form input:focus {
+  border-color: #3b82f6;
+}
+
+.quick-form button {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: #3b82f6;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quick-form button:hover {
+  background: #2563eb;
+}
+
+.actions {
+  margin-top: 1.25rem;
+}
+
+.secondary-link {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  text-decoration: none;
+}
+
+.secondary-link:hover {
+  color: #f3f4f6;
+  text-decoration: underline;
+}
